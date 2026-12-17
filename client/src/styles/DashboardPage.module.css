@@ -1,0 +1,229 @@
+/* Stats row */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.skeletonStat {
+  height: 96px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+.skeletonRow {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.statCard {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.statCard.clickable { cursor: pointer; }
+.statCard.clickable:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.statIconWrap {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.blue   .statIconWrap { background: #dbeafe; }
+.purple .statIconWrap { background: var(--primary-light); }
+.amber  .statIconWrap { background: var(--warning-light); }
+.green  .statIconWrap { background: var(--success-light); }
+
+.statBody { display: flex; flex-direction: column; gap: 2px; }
+.statValue { font-size: 1.75rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.statLabel { font-size: 0.78rem; color: var(--gray-500); font-weight: 500; }
+
+.blue   .statValue { color: #2563eb; }
+.purple .statValue { color: var(--primary); }
+.amber  .statValue { color: var(--warning-dark); }
+.green  .statValue { color: var(--success); }
+
+/* Main 2-col grid */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.section {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.sectionDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Item lists */
+.itemList { display: flex; flex-direction: column; gap: 2px; }
+
+.bookingItem {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  transition: background 0.12s;
+  border: 1px solid transparent;
+}
+.bookingItem:hover { background: var(--gray-50); border-color: var(--gray-200); }
+
+.statusBar { width: 3px; flex-shrink: 0; }
+.bar_pending   { background: var(--warning); }
+.bar_confirmed { background: var(--success); }
+.bar_cancelled { background: var(--danger); }
+
+.bookingItemBody { flex: 1; padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; }
+
+.bookingItemTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bookingResource {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bookingDate {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  flex-shrink: 0;
+  background: var(--gray-100);
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+
+.bookingItemMeta {
+  display: flex;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+/* Resource items */
+.resourceItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.resourceItem:hover { background: var(--gray-50); }
+
+.resourceItemIcon { font-size: 1.25rem; flex-shrink: 0; }
+.resourceItemInfo { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.resourceItemName { font-size: 0.875rem; font-weight: 600; color: var(--gray-800); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.resourceItemMeta { font-size: 0.75rem; color: var(--gray-500); }
+.resourceItemArrow { color: var(--gray-400); font-size: 1rem; font-weight: 600; }
+
+/* Empty state */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 0;
+  color: var(--gray-400);
+  font-size: 0.875rem;
+}
+.emptyState span { font-size: 1.75rem; }
+
+/* Summary */
+.summaryBar {
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  background: var(--gray-100);
+}
+.barSeg { height: 100%; transition: width 0.5s ease; }
+.barConfirmed { background: var(--success); }
+.barPending   { background: var(--warning); }
+.barCancelled { background: var(--danger); }
+
+.summaryStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+.summaryStat { display: flex; flex-direction: column; gap: 2px; }
+.summaryStatValue { font-size: 1.25rem; font-weight: 700; }
+.summaryStatLabel { font-size: 0.72rem; color: var(--gray-500); font-weight: 500; }
+
+.summaryLegend { display: flex; gap: 16px; font-size: 0.78rem; color: var(--gray-600); flex-wrap: wrap; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.dotConfirmed { background: var(--success); }
+.dotPending   { background: var(--warning); }
+.dotCancelled { background: var(--danger); }
+
+@media (max-width: 1024px) {
+  .statsGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .mainGrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .statsGrid { grid-template-columns: repeat(2, 1fr); }
+  .statCard { padding: 14px; }
+  .statValue { font-size: 1.4rem; }
+  .summaryStats { grid-template-columns: repeat(2, 1fr); }
+}

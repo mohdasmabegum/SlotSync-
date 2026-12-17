@@ -1,28 +1,24 @@
-import express from 'express';
-import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import app from './app.js';
-
-// Load environment variables
 dotenv.config();
 
-// Connect to MongoDB
-const connectDB = async () => {
-  try {
-    await mongoose.connect(process.env.MONGODB_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
-    console.log('✅ Connected to MongoDB Atlas');
-  } catch (error) {
-    console.error('❌ MongoDB connection error:', error);
-    process.exit(1);
-  }
-};
+import connectDB from './config/mongoose.js';
+import app from './app.js';
+import { releaseExpiredHolds } from './services/bookingService.js';
+import { HOLD_MS } from './config/constants.js';
 
-// Start server after connection
 const startServer = async () => {
   await connectDB();
+
+  // Release any holds that expired while server was down
+  const released = await releaseExpiredHolds();
+  if (released > 0) console.log(`🔓 Released ${released} expired hold(s) on startup`);
+
+  // Periodic cleanup every HOLD_MS (5 minutes)
+  setInterval(async () => {
+    const count = await releaseExpiredHolds();
+    if (count > 0) console.log(`🔓 Released ${count} expired hold(s)`);
+  }, HOLD_MS);
+
   const port = process.env.PORT || 5000;
   app.listen(port, () => {
     console.log(`🚀 Server running on port ${port}`);

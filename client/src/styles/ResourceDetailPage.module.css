@@ -1,0 +1,184 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  align-items: start;
+}
+
+.leftCol, .rightCol { display: flex; flex-direction: column; gap: 16px; }
+
+.desc {
+  font-size: 0.9rem;
+  color: var(--gray-500);
+  font-style: italic;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: var(--gray-50);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--gray-300);
+}
+
+/* Availability Calendar */
+.calendarSection {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+}
+
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.calendarHeader h3 { font-size: 1rem; font-weight: 600; }
+
+.datePicker { width: auto; min-width: 150px; }
+
+.slotsLoading { display: flex; flex-direction: column; gap: 8px; }
+.slotSkeleton {
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.noSlots { color: var(--gray-400); font-size: 0.875rem; text-align: center; padding: 24px 0; }
+
+.hoursGrid { display: flex; flex-direction: column; gap: 4px; max-height: 440px; overflow-y: auto; padding-right: 4px; }
+
+.hourRow { display: flex; align-items: center; gap: 8px; }
+
+.hourLabel {
+  font-size: 0.68rem;
+  color: var(--gray-400);
+  width: 36px;
+  flex-shrink: 0;
+  text-align: right;
+  font-weight: 500;
+}
+
+.slotRow { display: flex; gap: 3px; flex-wrap: wrap; }
+
+.slotBtn {
+  width: 40px;
+  height: 30px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: var(--radius-xs);
+  padding: 0;
+  border: 1.5px solid transparent;
+  transition: all 0.1s;
+}
+
+.slotFree     { background: #f0fdf4; color: #166534; border-color: #86efac; }
+.slotFree:hover:not(:disabled) { background: #bbf7d0; border-color: var(--success); transform: scale(1.05); }
+.slotSelected { background: var(--primary); color: var(--white); border-color: var(--primary-dark); box-shadow: 0 0 0 2px rgba(79,70,229,0.2); }
+.slotPending  { background: #fefce8; color: #854d0e; border-color: #fde047; cursor: not-allowed; opacity: 0.75; }
+.slotBooked   { background: #eff6ff; color: #1e40af; border-color: #93c5fd; cursor: not-allowed; opacity: 0.75; }
+
+.slotLegend {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 0.75rem;
+  color: var(--gray-600);
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--gray-100);
+}
+.legendBox {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  margin-right: 4px;
+  vertical-align: middle;
+  border: 1.5px solid transparent;
+}
+
+/* Booking Panel */
+.bookingPanel {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.bookingPanel h3 { font-size: 1rem; font-weight: 600; }
+
+.selectedInfo {
+  display: flex;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: var(--gray-600);
+  background: var(--gray-50);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gray-200);
+}
+
+.bookForm { display: flex; flex-direction: column; gap: 14px; }
+.bookActions { display: flex; gap: 10px; justify-content: flex-end; }
+
+/* Countdown */
+.countdown {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--warning-light);
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+.countdownExpired { background: var(--danger-light); border-color: #fca5a5; }
+.countdownUrgent  { background: #fff1f2; border-color: #fda4af; animation: pulse 1s infinite; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.7; }
+}
+
+.countdownIcon { font-size: 1.5rem; }
+.countdownLabel { font-size: 0.72rem; color: var(--gray-600); font-weight: 500; margin-bottom: 2px; }
+.countdownValue { font-size: 1.6rem; font-weight: 700; color: var(--gray-800); font-variant-numeric: tabular-nums; line-height: 1; }
+
+.holdHint { font-size: 0.82rem; color: var(--gray-500); }
+
+/* Bookings section */
+.bookingsSection {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+}
+.bookingsSection h3 { font-size: 1rem; font-weight: 600; margin-bottom: 14px; }
+
+.bookingList { display: flex; flex-direction: column; gap: 10px; }
+.skeletonRow {
+  height: 90px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+.emptyText { color: var(--gray-400); font-size: 0.875rem; padding: 12px 0; }
+
+.loadingPage { padding: 60px; text-align: center; color: var(--gray-500); }
+
+@media (max-width: 1024px) {
+  .layout { grid-template-columns: 1fr; }
+}

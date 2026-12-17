@@ -1,0 +1,311 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.navGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navBtn {
+  background: var(--white);
+  border: 1.5px solid var(--gray-300);
+  color: var(--gray-700);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+}
+.navBtn:hover { background: var(--gray-100); border-color: var(--gray-400); }
+
+.todayBtn {
+  background: var(--white);
+  border: 1.5px solid var(--gray-300);
+  color: var(--gray-700);
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  border-radius: var(--radius-sm);
+}
+.todayBtn:hover { background: var(--gray-100); }
+
+.periodLabel {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-left: 4px;
+}
+
+.resourceSelect {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--gray-600);
+}
+.resourceSelect select { width: auto; min-width: 180px; }
+
+.viewToggle {
+  display: flex;
+  border: 1.5px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.toggleBtn {
+  background: var(--white);
+  color: var(--gray-600);
+  padding: 6px 16px;
+  font-size: 0.82rem;
+  border-radius: 0;
+  border: none;
+}
+.toggleBtn:hover { background: var(--gray-100); }
+.toggleActive {
+  background: var(--primary);
+  color: var(--white);
+  padding: 6px 16px;
+  font-size: 0.82rem;
+  border-radius: 0;
+  border: none;
+  font-weight: 600;
+}
+
+/* Calendar */
+.calendarWrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-200);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 12px;
+}
+
+.calendar {
+  display: grid;
+  min-width: 700px;
+}
+
+.dayView { min-width: 320px; }
+
+.timeGutter {
+  background: var(--gray-50);
+  border-right: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.dayHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--gray-200);
+  border-right: 1px solid var(--gray-100);
+  background: var(--gray-50);
+  gap: 3px;
+}
+.todayHeader { background: var(--primary-50); }
+
+.dayName { font-size: 0.68rem; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.06em; }
+.dayNum  { font-size: 1rem; font-weight: 700; color: var(--gray-700); width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.todayNum { background: var(--primary); color: var(--white); }
+
+.hourLabel {
+  font-size: 0.65rem;
+  color: var(--gray-400);
+  padding: 4px 6px 0;
+  text-align: right;
+  border-right: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--gray-100);
+  background: var(--gray-50);
+  height: 64px; /* 4 slots × 16px */
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.hourCell {
+  border-right: 1px solid var(--gray-100);
+  border-bottom: 1px solid var(--gray-100);
+  height: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+}
+
+/* Each 15-min slot inside an hour cell */
+.slot {
+  flex: 1;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  font-size: 0.62rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  transition: filter 0.1s;
+  position: relative;
+}
+.slot:last-child { border-bottom: none; }
+
+.slotAvailable {
+  background: #f0fdf4;
+  cursor: pointer;
+  color: #166534;
+}
+.slotAvailable:hover {
+  background: #bbf7d0;
+  filter: brightness(0.97);
+}
+
+.slotPending {
+  background: #fefce8;
+  cursor: default;
+  color: #854d0e;
+  border-left: 2px solid var(--warning);
+}
+
+.slotBooked {
+  background: #eff6ff;
+  cursor: default;
+  color: #1e40af;
+  border-left: 2px solid var(--info);
+}
+
+.slotLoading {
+  flex: 1;
+  background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.slotUser {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  padding-left: 2px;
+}
+.slotMins { color: #16a34a; font-weight: 500; opacity: 0.7; }
+
+/* Legend */
+.legend {
+  display: flex;
+  gap: 20px;
+  font-size: 0.8rem;
+  color: var(--gray-600);
+  flex-wrap: wrap;
+}
+.legendDot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.ldAvailable { background: #bbf7d0; border: 1px solid #4ade80; }
+.ldPending   { background: #fefce8; border-left: 2px solid var(--warning); }
+.ldBooked    { background: #eff6ff; border-left: 2px solid var(--info); }
+
+/* Booking Modal */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17,24,39,0.5);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  padding: 16px;
+  animation: fadeIn 0.15s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.bookModal {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow-xl);
+  animation: slideUp 0.2s ease;
+}
+@keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.bookModalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.bookModalHeader h2 { font-size: 1.1rem; }
+.bookModalSub { font-size: 0.8rem; color: var(--gray-500); margin-top: 3px; }
+
+.closeBtn {
+  background: none;
+  color: var(--gray-400);
+  padding: 4px 8px;
+  font-size: 1rem;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+.closeBtn:hover { background: var(--gray-100); color: var(--gray-700); }
+
+.bookForm { display: flex; flex-direction: column; gap: 16px; }
+.bookFormActions { display: flex; gap: 10px; justify-content: flex-end; }
+
+/* Hold countdown */
+.holdSection { display: flex; flex-direction: column; gap: 14px; }
+
+.countdown {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--warning-light);
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+.countdownExpired { background: var(--danger-light); border-color: #fca5a5; }
+.countdownUrgent  { background: #fff1f2; border-color: #fca5a5; animation: pulse 1s infinite; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.7; }
+}
+
+.countdownIcon { font-size: 1.5rem; }
+.countdownLabel { font-size: 0.75rem; color: var(--gray-600); font-weight: 500; }
+.countdownValue { font-size: 1.5rem; font-weight: 700; color: var(--gray-800); font-variant-numeric: tabular-nums; }
+
+.holdHint { font-size: 0.82rem; color: var(--gray-500); }
+
+.noResources {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--gray-500);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
+  .toolbar { flex-direction: column; align-items: flex-start; }
+  .resourceSelect { width: 100%; }
+  .resourceSelect select { flex: 1; }
+}
