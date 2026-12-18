@@ -4,7 +4,7 @@
 **Project:** SlotSync – Intelligent Resource Scheduling and Booking Management System  
 **Developer:** Mohammad Asma Begum  
 **Repository:** https://github.com/mohdasmabegum/SlotSync-  
-**AI Tool Used:** Amazon Q Developer (IDE plugin, agentic-coding mode)  
+**AI Tools Used:** Code0 / CodeZero, Amazon Q Developer (IDE plugin), and Antigravity  
 **Document Purpose:** Honest record of AI-assisted development activities for assessment submission
 
 ---
@@ -362,7 +362,7 @@ Two separate issues needed to be addressed:
 
 1. **Security issue:** The file `server/.env.example` had been committed to Git with a real
    MongoDB Atlas connection string including a username and password
-   (`asmamohd44555_db_user:BuxINs4Ueoe2JOyq@cluster0.v9ruuvr.mongodb.net`). This needed to
+   (`<redacted_username>:<redacted_password>@<redacted_cluster>`). This needed to
    be removed from the tracked file and replaced with safe placeholders.
 
 2. **Environment configuration:** The `.gitignore` was minimal and did not cover all common
@@ -382,9 +382,8 @@ Two separate issues needed to be addressed:
 Amazon Q ran a full inspection before making any changes:
 
 - Used `git ls-files` to list every tracked file and confirm no `.env` files were tracked.
-- Used `git grep` to search all tracked files for the actual credential strings
-  (`asmamohd44555`, `BuxINs4Ueoe2JOyq`, `cluster0`, `v9ruuvr`) and found them in
-  `server/.env.example`.
+- Used `git grep` to search all tracked files for the leaked credential strings
+  and found them in `server/.env.example`.
 - Checked `git log --all --full-history -- "server/.env"` to confirm the actual `.env` file
   had never been committed (it had not).
 - Confirmed no Vercel (`.vercel/`) or Render (`render.yaml`) configuration files existed
@@ -423,7 +422,7 @@ file — it only replaced its contents with placeholders.
 
 ### My Independent Verification
 
-- After the commit, ran `git grep "asmamohd\|BuxINs\|cluster0\|v9ruuvr"` across all tracked
+- After the commit, ran `git grep` for the redacted credential tokens across all tracked
   files — zero matches returned.
 - Ran `git ls-files server/.env` — returned empty, confirming the actual `.env` is not tracked.
 - Checked `git log --oneline` to confirm the security commit (`9292717`) is present and the
@@ -443,7 +442,7 @@ After the cleanup:
 No real credentials remain in any Git-tracked file. The `.gitignore` now covers all common
 cases. The `.env.example` files serve as safe, usable templates for anyone cloning the
 repository. The developer still needs to manually rotate the MongoDB Atlas password for the
-affected user (`asmamohd44555_db_user`) because the credential was previously public on GitHub
+affected user because the credential was previously public on GitHub
 — this cannot be done from the codebase.
 
 ---
@@ -459,7 +458,18 @@ affected user (`asmamohd44555_db_user`) because the credential was previously pu
 | 5 | Debugging, Code Quality and Environment Configuration | Amazon Q | `.gitignore`, `.env.example` files | Build + 26/26 pass |
 
 **Current test count:** 26 tests, 1 test suite, 0 failures  
-**Current build status:** Production build passes (Vite, 114 modules)
+**Current build status:** Production build passes (Vite, 117 modules)
+
+---
+
+## Tool Attribution: Code0 vs. Amazon Q vs. Antigravity
+
+- **Code0 / CodeZero & Amazon Q Developer:** Used during core application development (Activities 1–5 above): initial MERN monorepo setup (`83ce359`), MongoDB Atlas Mongoose connection & models (`aa2880f`), full REST API & React UI implementation (`88b20ca`), and credential cleanup / `.gitignore` hardening (`9292717`). Note: the initial 5-activity log above reflects the Amazon Q / CodeZero development sessions recorded in the repository.
+- **Antigravity:** Used for production deployment, final verification, and UI branding polish:
+  - Render & Vercel deployment configuration (`3b00a9a`: `render.yaml`, `client/vercel.json`, CORS origin normalization in `server/app.js`).
+  - Partial unique index fix for multiple booking cancellations + `Booking.syncIndexes()` + regression test (`284eb81`).
+  - Custom SVG logo, favicon, centered splash screen, and immediate slot availability refresh (`d4c1ccd`, `39018a3`).
+  - Technical and assessment documentation (`docs/PROJECT_ARCHITECTURE.md`, `docs/API_DOCUMENTATION.md`, `docs/TESTING_REPORT.md`, `README.md`).
 
 ---
 

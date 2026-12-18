@@ -1,223 +1,284 @@
-# SlotSync
+# SlotSync — Intelligent Resource Scheduling and Booking Management System
 
-Intelligent resource scheduling and booking management system. Book meeting rooms, labs, workspaces and equipment in 15-minute slots with a 5-minute hold-and-confirm workflow.
+![Backend Tests](https://img.shields.io/badge/Backend%20Tests-26%2F26%20Passing-10b981)
+![Stack](https://img.shields.io/badge/Stack-MERN%20(MongoDB%20%7C%20Express%20%7C%20React%20%7C%20Node)-2563eb)
+![Frontend](https://img.shields.io/badge/Frontend-Vercel-0f172a)
+![Backend](https://img.shields.io/badge/Backend-Render-4338ca)
+
+**SlotSync** is a full-stack MERN resource scheduling and booking management system designed for booking meeting rooms, labs, workspaces, and equipment in discrete 15-minute intervals with a 5-minute temporary hold-and-confirm workflow and database-level double-booking prevention.
+
+- **Live Frontend (Vercel):** https://client-psi-eight-50.vercel.app
+- **Live Backend (Render):** https://slotsync-e1b3.onrender.com
+- **Repository:** https://github.com/mohdasmabegum/SlotSync-
 
 ---
 
-## Architecture
+## Table of Contents
 
+1. [Problem Statement](#problem-statement)
+2. [Project Objectives](#project-objectives)
+3. [Main Features](#main-features)
+4. [Technology Stack](#technology-stack)
+5. [System Architecture](#system-architecture)
+6. [Folder Structure](#folder-structure)
+7. [MongoDB Database Design](#mongodb-database-design)
+8. [API Endpoints](#api-endpoints)
+9. [Booking Workflow](#booking-workflow)
+10. [Double-Booking Prevention](#double-booking-prevention)
+11. [Validation and Error Handling](#validation-and-error-handling)
+12. [Testing Information](#testing-information)
+13. [Installation & Environment Configuration](#installation--environment-configuration)
+14. [Running Frontend and Backend](#running-frontend-and-backend)
+15. [Live Deployment Links](#live-deployment-links)
+16. [Screenshots](#screenshots)
+17. [Demonstration Video](#demonstration-video)
+18. [AI-Assisted Development Experience & Code0 Activities](#ai-assisted-development-experience--code0-activities)
+19. [Additional Documentation](#additional-documentation)
+
+---
+
+## Problem Statement
+
+Shared organizational resources—such as meeting rooms, R&D labs, workspaces, and specialized equipment—are frequently overbooked, left idle due to unconfirmed reservations, or managed across disconnected spreadsheets. Without atomic slot-level locking and automatic hold expiration, concurrent booking requests cause scheduling conflicts and poor resource utilization.
+
+## Project Objectives
+
+- Provide a centralized, real-time interface to manage resources and inspect 15-minute slot availability.
+- Prevent double-booking atomically at the database level rather than relying solely on application-side checks.
+- Support a 5-minute temporary hold (`pending` → `confirmed`) with automatic expiration and slot release.
+- Handle client timezones accurately by storing UTC timestamps in MongoDB and converting local-day queries via `tzOffset`.
+- Deliver a responsive, production-deployed MERN application on MongoDB Atlas, Render, and Vercel.
+
+---
+
+## Main Features
+
+- **Dashboard:** Live summary metrics (Active Resources, Today's Bookings, Pending Holds, Confirmed), Today's Reservations, Upcoming Confirmed list, and Booking Summary breakdown.
+- **Resource Management:** Create, edit, search, filter by type (`meeting_room`, `lab`, `workspace`, `equipment`, `other`), soft-deactivate, and reactivate resources.
+- **15-Minute Availability Grid:** Interactive business-hours slot calendar (`07:00–21:45`) with Available, Selected, Pending, and Booked states, plus immediate slot release upon cancellation.
+- **5-Minute Hold & Confirm Workflow:** Creating a booking places a 5-minute pending hold with a live countdown timer; expired holds are released automatically on startup, every 5 minutes, and before availability queries.
+- **Schedule & Bookings Views:** Day/week schedule grid with click-to-book modal and filterable booking history (`All`, `Pending`, `Confirmed`, `Cancelled`).
+- **Branding & Startup Experience:** Custom navy-and-blue SVG logo (`SlotSyncLogo`), SVG favicon, and centered startup splash screen (`"Smart Scheduling. Seamless Booking."`) with `prefers-reduced-motion` support.
+
+---
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 18, Vite 5, React Router DOM v6, Axios, CSS Modules |
+| Backend | Node.js (≥ 18), Express 4, Joi, Helmet, CORS, dotenv |
+| Database | MongoDB Atlas, Mongoose 8 |
+| Testing | Jest 29, Supertest 6, `mongodb-memory-server` 9 |
+| Hosting | Vercel (Frontend), Render (Backend), MongoDB Atlas (Database) |
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+  User["React 18 + Vite SPA (Vercel)"] -->|HTTPS /api/* + tzOffset| API["Express.js API (Render)"]
+  API --> MW["Helmet + CORS + Joi Validation"]
+  MW --> CTRL["Controllers"]
+  CTRL --> SVC["Services (Slot & Hold Logic)"]
+  SVC --> ODM["Mongoose Models & Indexes"]
+  ODM -->|TLS / SRV| DB[("MongoDB Atlas")]
 ```
-SlotSync/
-├── client/          React 18 + Vite SPA
-│   └── src/
-│       ├── pages/   DashboardPage, ResourcesPage, ResourceDetailPage, BookingsPage, SchedulePage
-│       ├── components/  BookingCard, BookingForm, Navbar, PageLayout, Toast
-│       ├── hooks/   useBookings, useResources
-│       └── services/api.js  (Axios, auto-injects tzOffset)
-└── server/          Node 18 + Express + Mongoose
-    ├── config/      mongoose.js, constants.js
-    ├── models/      Resource.js, Booking.js
-    ├── services/    resourceService.js, bookingService.js
-    ├── controllers/ resourceController.js, bookingController.js
-    ├── routes/      resources.js, bookings.js
-    └── middleware/  validate.js (Joi)
+
+See [docs/PROJECT_ARCHITECTURE.md](docs/PROJECT_ARCHITECTURE.md) for the full architectural breakdown.
+
+---
+
+## Folder Structure
+
+```text
+SlotSync-/
+├── client/                     # React 18 + Vite frontend
+│   ├── public/favicon.svg      # Branded SVG favicon
+│   ├── src/
+│   │   ├── components/         # Navbar, PageLayout, ResourceCard, ResourceForm,
+│   │   │                       # BookingCard, BookingForm, Toast, SlotSyncLogo, SplashScreen
+│   │   ├── hooks/              # useResources, useBookings
+│   │   ├── pages/              # DashboardPage, ResourcesPage, ResourceDetailPage,
+│   │   │                       # BookingsPage, SchedulePage
+│   │   ├── services/api.js     # Axios client (VITE_API_URL + TZ_OFFSET)
+│   │   └── styles/             # CSS Modules & global.css
+│   ├── index.html              # Metadata, Open Graph tags, favicon
+│   ├── vercel.json             # SPA fallback rewrite
+│   └── vite.config.js          # Dev proxy (/api -> http://localhost:5000)
+├── server/                     # Node.js + Express backend
+│   ├── config/                 # constants.js, mongoose.js
+│   ├── controllers/            # resourceController.js, bookingController.js
+│   ├── middleware/             # validate.js (Joi schemas)
+│   ├── models/                 # Resource.js, Booking.js
+│   ├── routes/                 # resources.js, bookings.js
+│   ├── services/               # resourceService.js, bookingService.js
+│   ├── tests/                  # testSetup.js, api.test.js
+│   ├── app.js                  # Express app, CORS, Helmet, error handler
+│   ├── server.js               # DB connect, syncIndexes, hold cleanup, HTTP listen
+│   └── .env.example            # Server environment variable template
+├── docs/                       # Assessment & technical documentation
+├── render.yaml                 # Render deployment blueprint
+└── package.json                # npm workspaces & root scripts
 ```
 
-**Database:** MongoDB Atlas (UTC timestamps, compound unique index prevents double-booking).
+---
 
-**Booking rules:**
-- Slots are 15 minutes each.
-- Minimum booking: 1 slot (15 min). Maximum: 4 hours.
-- Start and end times must fall on 15-minute boundaries.
-- Creating a booking places a 5-minute pending hold. The hold must be confirmed before it expires or the slot is released automatically.
+## MongoDB Database Design
+
+- **`resources` (`server/models/Resource.js`):** Stores `name`, `type` (`meeting_room`, `lab`, `workspace`, `equipment`, `other`), `capacity` (`>= 1`), `description`, `is_active` (soft-delete flag), and timestamps, with a unique index on `{ name: 1, type: 1 }`.
+- **`bookings` (`server/models/Booking.js`):** Stores `resourceId` (ref `Resource`), `userName`, `start` (UTC), `end` (UTC), `status` (`pending`, `confirmed`, `cancelled`), `slots` (array of 15-min slot keys e.g. `"09:00-09:15"`), `expiresAt` (5-min hold deadline), and timestamps.
 
 ---
 
-## Prerequisites
+## API Endpoints
 
-- Node.js ≥ 18
-- npm ≥ 9
-- A MongoDB Atlas cluster (free tier works)
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/health` | Health check (`{ status: "ok" }`) |
+| `GET` | `/api/resources` | List resources (`?includeInactive=true`) |
+| `POST` | `/api/resources` | Create a resource |
+| `GET` | `/api/resources/:id` | Get a single resource |
+| `PUT` | `/api/resources/:id` | Update a resource |
+| `DELETE` | `/api/resources/:id` | Deactivate a resource (`is_active: false`) |
+| `PUT` | `/api/resources/:id/reactivate` | Reactivate a resource (`is_active: true`) |
+| `GET` | `/api/bookings` | List bookings (`?resourceId=&status=&date=&tzOffset=`) |
+| `POST` | `/api/bookings` | Create a booking with 5-minute pending hold |
+| `GET` | `/api/bookings/:id` | Get a single booking |
+| `PUT` | `/api/bookings/:id/confirm` | Confirm a pending booking before `expiresAt` |
+| `PUT` | `/api/bookings/:id/cancel` | Cancel a booking and release its slots |
+| `GET` | `/api/bookings/availability` | Get 15-min slot availability (`?resourceId=&date=&tzOffset=`) |
+| `GET` | `/api/bookings/availability/week` | Get 7-day availability (`?resourceId=&startDate=&tzOffset=`) |
+| `POST` | `/api/bookings/release-expired` | Manually release expired pending holds |
+
+Full request/response contracts are documented in [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md).
 
 ---
 
-## Environment Variables
+## Booking Workflow
+
+1. **Select Slots:** User picks one or more contiguous 15-minute slots on a resource's calendar.
+2. **Create Hold (`POST /api/bookings`):** Server validates rules, computes `slots[]`, sets `status: "pending"` and `expiresAt = now + 5 minutes`, and saves to MongoDB.
+3. **Confirm (`PUT /api/bookings/:id/confirm`):** If confirmed before `expiresAt`, status becomes `"confirmed"`. Expired holds return HTTP `410`.
+4. **Cancel / Expire (`PUT /api/bookings/:id/cancel`):** Sets `status: "cancelled"` and clears `slots = []`, immediately freeing the slots for future bookings.
+
+---
+
+## Double-Booking Prevention
+
+Each booking expands its `[start, end)` range into discrete 15-minute slot keys (e.g., `["09:00-09:15", "09:15-09:30"]`). A **partial unique multikey index** on `{ resourceId: 1, slots: 1 }` with `partialFilterExpression: { status: { $in: ['pending', 'confirmed'] } }` enforces at the MongoDB engine level that no two active bookings for the same resource can share any 15-minute slot. Duplicate attempts throw MongoDB error `11000`, mapped to HTTP `409 Conflict`, while cancelled bookings (`slots: []`) are excluded from the index so multiple cancellations never collide.
+
+---
+
+## Validation and Error Handling
+
+- **Joi Middleware (`server/middleware/validate.js`):** Validates `resourceId` (24-char hex), `userName`, ISO-8601 `start`/`end` dates, resource `name`, `type`, and `capacity` before controllers execute.
+- **Service-Layer Business Rules (`server/services/bookingService.js`):** Enforces active resource existence, `end > start`, 15-minute boundary alignment, minimum 15-minute duration, and maximum 4-hour duration (`240` minutes).
+- **Centralized Error Handler (`server/app.js`):** Maps MongoDB `11000` → `409`, `ValidationError` / `CastError` → `400`, and custom service errors (`404`, `410`, `400`) to consistent JSON responses.
+
+---
+
+## Testing Information
+
+- **Backend Integration Tests:** `26/26` passing in `server/tests/api.test.js` using Jest, Supertest, and `mongodb-memory-server`.
+- **Run Tests:**
+  ```bash
+  npm test --workspace=server
+  ```
+- **Frontend Production Build:**
+  ```bash
+  npm run build
+  ```
+See [docs/TESTING_REPORT.md](docs/TESTING_REPORT.md) for the complete test matrix and live verification results.
+
+---
+
+## Installation & Environment Configuration
+
+### Prerequisites
+- Node.js `>= 18`
+- npm `>= 9`
+- MongoDB Atlas cluster
+
+### Setup
+```bash
+git clone https://github.com/mohdasmabegum/SlotSync-.git
+cd SlotSync-
+npm run install:all
+cp server/.env.example server/.env
+```
 
 ### `server/.env`
-
 ```env
-MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/<dbname>
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<dbname>
 PORT=5000
 NODE_ENV=development
-
-# Production only — comma-separated allowed frontend origins
-# ALLOWED_ORIGINS=https://your-frontend.example.com
+# Production only — comma-separated allowed frontend origins:
+# ALLOWED_ORIGINS=https://client-psi-eight-50.vercel.app
 ```
 
-### `client/.env` (optional — development only)
-
-The Vite dev server proxies `/api` to `http://localhost:5000` automatically.  
-Only set `VITE_API_URL` when the frontend is deployed to a **different origin** than the backend:
-
+### `client/.env` (optional — production cross-origin only)
+In local development, Vite proxies `/api` to `http://localhost:5000` automatically. For separate-origin production deployments, set:
 ```env
-# VITE_API_URL=https://your-backend.example.com/api
+VITE_API_URL=https://slotsync-e1b3.onrender.com/api
 ```
 
 ---
 
-## Installation
+## Running Frontend and Backend
 
 ```bash
-# 1. Clone the repo
-git clone <repo-url>
-cd SlotSync
-
-# 2. Install all dependencies (root + server + client)
-npm run install:all
-
-# 3. Configure the server
-cp server/.env.example server/.env
-# Edit server/.env and set MONGODB_URI
-```
-
----
-
-## Development
-
-Runs the Express server (port 5000) and Vite dev server (port 3000) concurrently:
-
-```bash
+# Development (runs Express on :5000 and Vite on :3000 concurrently)
 npm run dev
-```
 
-Open [http://localhost:3000](http://localhost:3000).
-
----
-
-## Production Build
-
-### Option A — Same-origin (Express serves the built client)
-
-```bash
-# Build the React app, then start Express in production mode
+# Production build (client) & start (server)
 npm run build
 NODE_ENV=production npm start
 ```
 
-Express serves `client/dist` as static files and falls back to `index.html` for client-side routing.  
-Open [http://localhost:5000](http://localhost:5000).
+---
 
-### Option B — Separate deployments
+## Live Deployment Links
 
-1. **Backend** — deploy `server/` to any Node host (Railway, Render, Fly.io, etc.).  
-   Set `NODE_ENV=production`, `MONGODB_URI`, and `ALLOWED_ORIGINS` (your frontend URL).
-
-2. **Frontend** — build and deploy `client/dist` to a static host (Vercel, Netlify, etc.).  
-   Set `VITE_API_URL=https://your-backend.example.com/api` before building:
-   ```bash
-   VITE_API_URL=https://your-backend.example.com/api npm run build --workspace=client
-   ```
+| Service | Platform | URL |
+|---|---|---|
+| Frontend | Vercel | https://client-psi-eight-50.vercel.app |
+| Backend API | Render | https://slotsync-e1b3.onrender.com |
+| Health Check | Render | https://slotsync-e1b3.onrender.com/health |
 
 ---
 
-## API Reference
+## Screenshots
 
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/api/resources` | List resources (`?includeInactive=true`) |
-| POST | `/api/resources` | Create resource |
-| GET | `/api/resources/:id` | Get resource |
-| PUT | `/api/resources/:id` | Update resource |
-| DELETE | `/api/resources/:id` | Deactivate resource |
-| PUT | `/api/resources/:id/reactivate` | Reactivate resource |
-| GET | `/api/bookings` | List bookings (`?date=YYYY-MM-DD&status=&resourceId=&tzOffset=`) |
-| POST | `/api/bookings` | Create booking (returns 5-min hold) |
-| GET | `/api/bookings/:id` | Get booking |
-| PUT | `/api/bookings/:id/confirm` | Confirm pending hold |
-| PUT | `/api/bookings/:id/cancel` | Cancel booking |
-| GET | `/api/bookings/availability` | Slot availability (`?resourceId=&date=YYYY-MM-DD&tzOffset=`) |
-| GET | `/api/bookings/availability/week` | 7-day availability (`?resourceId=&startDate=YYYY-MM-DD&tzOffset=`) |
-| POST | `/api/bookings/release-expired` | Manually release expired holds |
-| GET | `/health` | Health check |
+- **Dashboard, Resource Booking Grid, and Schedule Views:** Verified live on https://client-psi-eight-50.vercel.app across desktop and mobile (`390×844`) viewports. *(Add exported PNG screenshots to `docs/screenshots/` if including static images in your submission.)*
 
 ---
 
-## Timezone Handling
+## Demonstration Video
 
-All timestamps are stored in UTC in MongoDB. The client sends its `getTimezoneOffset()` value as `tzOffset` with every availability and date-filter request. The server uses this offset to convert local midnight to UTC when querying bookings by date and when generating availability slots, so the calendar always reflects the user's local day.
-
----
-
-## Completed Features
-
-- Dashboard with live stats, today's bookings, upcoming confirmed bookings and booking summary chart
-- Resource management: create, edit, deactivate, reactivate with search and type filters
-- Availability calendar on resource detail page (15-min slot grid, business hours 07:00–22:00)
-- Multi-slot selection and booking panel with 5-minute hold countdown
-- Schedule page: week and day views with click-to-book modal
-- Bookings page: tab filters (All / Pending / Confirmed / Cancelled), date filter, search
-- Booking workflow: create hold → confirm → cancel with inline confirmation dialogs
-- Automatic expiry of pending holds (on startup and every 5 minutes)
-- Toast notifications for all actions
-- Loading skeletons throughout
-- Responsive layout (mobile hamburger menu)
-- Production build: Express serves built React app from `client/dist`
-
-## Known Limitations
-
-- No authentication — any user can book or cancel any resource
-- No recurring bookings
-- No email/calendar notifications
-- No resource-level operating hours (availability spans full local day)
-- `BookingForm` component (`src/components/BookingForm.jsx`) is a legacy standalone form not used in the main UI; the booking workflow is handled inline on ResourceDetailPage and SchedulePage
+- Local demonstration recordings (`Test recording.mp4`, `testing 2.mp4`) are stored outside the Git repository; attach or link the final screen recording in your assessment submission portal.
 
 ---
 
-## AI-Assisted Development Experience
+## AI-Assisted Development Experience & Code0 Activities
 
-This project was built using **Amazon Q Developer** (AWS IDE plugin) as the primary AI coding
-assistant, as part of the Frigga Cloud Labs Software Developer Intern practical assessment.
+SlotSync was built iteratively using AI-assisted workflows with clear separation between human architectural decisions, **Code0 / CodeZero & Amazon Q Developer** (core MERN implementation), and **Antigravity** (production deployment, partial-index bug fix, branding/splash screen, and documentation).
 
-### How AI assistance was used
+### Five Key Code0 / AI-Assisted Activities
+1. **Project Setup & MERN Monorepo Architecture:** Configured root npm workspaces (`client/` + `server/`), Vite `/api` proxy, and `concurrently` dev workflow.
+2. **MongoDB Atlas Integration & Mongoose Models:** Implemented `server/config/mongoose.js`, `server/config/constants.js`, and the `Resource` and `Booking` schemas.
+3. **Backend REST API Development:** Built layered routes, Joi validation middleware, controllers, and services for resources, bookings, daily/weekly availability, and expired-hold cleanup.
+4. **Booking Validation & Double-Booking Prevention:** Implemented 15-minute slot expansion (`buildSlots`), 5-minute hold expiry, and database-level conflict prevention (later refined with a partial unique index in `284eb81`).
+5. **Debugging, Security Cleanup & Environment Hardening:** Removed accidentally committed credentials from `server/.env.example`, hardened `.gitignore`, and verified builds and tests.
 
-Amazon Q was used in agentic-coding mode throughout the backend and frontend development. The
-typical workflow was:
+Full details, prompts, commit hashes, and tool attribution are recorded in [docs/CODE0_ACTIVITY_LOG.md](docs/CODE0_ACTIVITY_LOG.md).
 
-1. I described a requirement or problem in a prompt.
-2. Amazon Q read the existing files before writing anything.
-3. Amazon Q produced code, which I reviewed against the project requirements.
-4. I ran the tests and build to verify the output was correct.
-5. If something was wrong, I described the problem and Amazon Q revised the approach.
+---
 
-### Specific contributions
+## Additional Documentation
 
-| Area | What Amazon Q did |
-|---|---|
-| Project structure | Set up npm workspaces, `concurrently` dev script, Vite proxy config |
-| Database layer | `mongoose.js` connection module, `constants.js` business rules, both Mongoose schemas |
-| Backend API | All controllers, services, routes, error handler, hold-release scheduler |
-| Validation | Joi middleware (`validate.js`), 15-minute boundary checks, duration limits |
-| Double-booking prevention | Compound unique index on `{ resourceId, slots }`, later refined to a partial index |
-| Bug fix | Changed plain unique index to partial unique index so cancelled bookings do not block rebooking |
-| Frontend pages | Dashboard, Resources, ResourceDetail (availability calendar), Bookings, Schedule |
-| Security cleanup | Removed real credentials from tracked `server/.env.example`, hardened `.gitignore` |
-| Tests | All 26 test cases in `server/tests/api.test.js` |
-
-### What I decided and directed
-
-- The project concept, business rules (15-min slots, 5-min holds, 4-hour max), and data model
-  design.
-- The overall MERN architecture and layered backend structure.
-- Setting up MongoDB Atlas and creating the database user.
-- Reviewing every file produced and deciding whether it met the requirements.
-- Identifying the credential exposure issue and requesting the security cleanup.
-- Understanding the partial index explanation and approving the fix.
-
-### Honest assessment
-
-Amazon Q wrote the majority of the application code. My role was to define requirements, review
-output, run verification steps, and make decisions when the AI offered options. This is a
-genuine reflection of how AI-assisted development works in practice — the developer remains
-responsible for understanding, directing, and verifying the work.
-
-Full activity records are in [`docs/CODE0_ACTIVITY_LOG.md`](docs/CODE0_ACTIVITY_LOG.md).
+- [docs/CODE0_ACTIVITY_LOG.md](docs/CODE0_ACTIVITY_LOG.md)
+- [docs/PROJECT_ARCHITECTURE.md](docs/PROJECT_ARCHITECTURE.md)
+- [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md)
+- [docs/TESTING_REPORT.md](docs/TESTING_REPORT.md)
