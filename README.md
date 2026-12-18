@@ -170,3 +170,54 @@ All timestamps are stored in UTC in MongoDB. The client sends its `getTimezoneOf
 - No email/calendar notifications
 - No resource-level operating hours (availability spans full local day)
 - `BookingForm` component (`src/components/BookingForm.jsx`) is a legacy standalone form not used in the main UI; the booking workflow is handled inline on ResourceDetailPage and SchedulePage
+
+---
+
+## AI-Assisted Development Experience
+
+This project was built using **Amazon Q Developer** (AWS IDE plugin) as the primary AI coding
+assistant, as part of the Frigga Cloud Labs Software Developer Intern practical assessment.
+
+### How AI assistance was used
+
+Amazon Q was used in agentic-coding mode throughout the backend and frontend development. The
+typical workflow was:
+
+1. I described a requirement or problem in a prompt.
+2. Amazon Q read the existing files before writing anything.
+3. Amazon Q produced code, which I reviewed against the project requirements.
+4. I ran the tests and build to verify the output was correct.
+5. If something was wrong, I described the problem and Amazon Q revised the approach.
+
+### Specific contributions
+
+| Area | What Amazon Q did |
+|---|---|
+| Project structure | Set up npm workspaces, `concurrently` dev script, Vite proxy config |
+| Database layer | `mongoose.js` connection module, `constants.js` business rules, both Mongoose schemas |
+| Backend API | All controllers, services, routes, error handler, hold-release scheduler |
+| Validation | Joi middleware (`validate.js`), 15-minute boundary checks, duration limits |
+| Double-booking prevention | Compound unique index on `{ resourceId, slots }`, later refined to a partial index |
+| Bug fix | Changed plain unique index to partial unique index so cancelled bookings do not block rebooking |
+| Frontend pages | Dashboard, Resources, ResourceDetail (availability calendar), Bookings, Schedule |
+| Security cleanup | Removed real credentials from tracked `server/.env.example`, hardened `.gitignore` |
+| Tests | All 26 test cases in `server/tests/api.test.js` |
+
+### What I decided and directed
+
+- The project concept, business rules (15-min slots, 5-min holds, 4-hour max), and data model
+  design.
+- The overall MERN architecture and layered backend structure.
+- Setting up MongoDB Atlas and creating the database user.
+- Reviewing every file produced and deciding whether it met the requirements.
+- Identifying the credential exposure issue and requesting the security cleanup.
+- Understanding the partial index explanation and approving the fix.
+
+### Honest assessment
+
+Amazon Q wrote the majority of the application code. My role was to define requirements, review
+output, run verification steps, and make decisions when the AI offered options. This is a
+genuine reflection of how AI-assisted development works in practice — the developer remains
+responsible for understanding, directing, and verifying the work.
+
+Full activity records are in [`docs/CODE0_ACTIVITY_LOG.md`](docs/CODE0_ACTIVITY_LOG.md).
