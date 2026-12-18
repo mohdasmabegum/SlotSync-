@@ -251,7 +251,24 @@ NODE_ENV=production npm start
 
 ## Screenshots
 
-- **Dashboard, Resource Booking Grid, and Schedule Views:** Verified live on https://client-psi-eight-50.vercel.app across desktop and mobile (`390×844`) viewports. *(Add exported PNG screenshots to `docs/screenshots/` if including static images in your submission.)*
+### Splash Screen
+![SlotSync Splash Screen](docs/screenshots/01-splash-screen.jpg)
+
+### Dashboard
+![SlotSync Dashboard](docs/screenshots/02-dashboard.png)
+
+### Resources Management & Add Resource Modal
+![Resources Page](docs/screenshots/03-resources.png)
+![Add Resource Modal](docs/screenshots/04-add-resource-modal.png)
+
+### 15-Minute Slot Availability & Booking Panel
+![Slot Availability and Booking](docs/screenshots/05-slot-availability-booking.png)
+
+### Weekly Schedule & Quick Book Modal
+![Schedule Week View and Book Slot Modal](docs/screenshots/06-schedule-book-slot-modal.png)
+
+### Bookings History & Status Filters
+![Bookings Management Page](docs/screenshots/07-bookings-history.png)
 
 ---
 
@@ -263,16 +280,16 @@ NODE_ENV=production npm start
 
 ## AI-Assisted Development Experience & Code0 Activities
 
-SlotSync was built iteratively using AI-assisted workflows with clear separation between human architectural decisions, **Code0 / CodeZero & Amazon Q Developer** (core MERN implementation), and **Antigravity** (production deployment, partial-index bug fix, branding/splash screen, and documentation).
+SlotSync was built using AI-assisted workflows with clear separation between human architectural decisions, **Amazon Q Developer** (used as the Code0 tool for core MERN implementation, commits `83ce359`–`9292717`), and **Antigravity** (production deployment, partial-index bug fix, branding, and documentation, commits `3b00a9a`–`497c63e`).
 
-### Five Key Code0 / AI-Assisted Activities
-1. **Project Setup & MERN Monorepo Architecture:** Configured root npm workspaces (`client/` + `server/`), Vite `/api` proxy, and `concurrently` dev workflow.
-2. **MongoDB Atlas Integration & Mongoose Models:** Implemented `server/config/mongoose.js`, `server/config/constants.js`, and the `Resource` and `Booking` schemas.
-3. **Backend REST API Development:** Built layered routes, Joi validation middleware, controllers, and services for resources, bookings, daily/weekly availability, and expired-hold cleanup.
-4. **Booking Validation & Double-Booking Prevention:** Implemented 15-minute slot expansion (`buildSlots`), 5-minute hold expiry, and database-level conflict prevention (later refined with a partial unique index in `284eb81`).
-5. **Debugging, Security Cleanup & Environment Hardening:** Removed accidentally committed credentials from `server/.env.example`, hardened `.gitignore`, and verified builds and tests.
+### Five Code0 Activities (Amazon Q Developer)
+1. **Project Setup & MERN Monorepo Architecture:** Configured root npm workspaces (`client/` + `server/`), Vite `/api` proxy to port 5000, and `concurrently` dev workflow. Commits: `83ce359`, `88b20ca`.
+2. **MongoDB Atlas Integration & Mongoose Models:** Implemented `server/config/mongoose.js` with fail-fast on missing URI, `server/config/constants.js` as single source of truth for all business rule numbers, and the `Resource` and `Booking` Mongoose schemas. Commits: `aa2880f`, `88b20ca`.
+3. **Backend REST API Development:** Built layered routes → controllers → services architecture for resources and bookings, including daily/weekly availability, expired-hold cleanup, and centralized error handling. Commit: `88b20ca`.
+4. **Booking Validation & Double-Booking Prevention:** Implemented `buildSlots` for 15-minute slot expansion, all service-layer validation rules, Joi middleware, and a compound unique multikey index on `{ resourceId, slots }` to prevent overlapping bookings at the database level. Commits: `88b20ca`, `284eb81`.
+5. **Debugging, Security Cleanup & Environment Hardening:** Identified and removed accidentally committed credentials from `server/.env.example`, hardened `.gitignore` to cover all `.env` variants and build outputs, and verified builds and tests after cleanup. Commit: `9292717`.
 
-Full details, prompts, commit hashes, and tool attribution are recorded in [docs/CODE0_ACTIVITY_LOG.md](docs/CODE0_ACTIVITY_LOG.md).
+Full details, prompts, commit hashes, tool attribution, and evidence gaps are recorded in [docs/CODE0_ACTIVITY_LOG.md](docs/CODE0_ACTIVITY_LOG.md).
 
 ---
 
