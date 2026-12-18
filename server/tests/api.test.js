@@ -227,6 +227,22 @@ describe('Bookings API', () => {
     expect(res.status).toBe(400);
   });
 
+  test('PUT /api/bookings/:id/cancel — allows cancelling multiple bookings for same resource', async () => {
+    const b1 = await request(app).post('/api/bookings').send({
+      resourceId: rid, userName: 'Alice',
+      start: utcTime(9, 0), end: utcTime(9, 30)
+    });
+    const b2 = await request(app).post('/api/bookings').send({
+      resourceId: rid, userName: 'Bob',
+      start: utcTime(10, 0), end: utcTime(10, 30)
+    });
+    const c1 = await request(app).put(`/api/bookings/${b1.body.booking._id}/cancel`);
+    const c2 = await request(app).put(`/api/bookings/${b2.body.booking._id}/cancel`);
+    expect(c1.status).toBe(200);
+    expect(c2.status).toBe(200);
+    expect(c2.body.booking.status).toBe('cancelled');
+  });
+
   test('GET /api/bookings — lists all bookings', async () => {
     await request(app).post('/api/bookings').send({
       resourceId: rid, userName: 'Alice',

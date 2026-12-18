@@ -71,8 +71,14 @@ bookingSchema.pre('save', function (next) {
   next();
 });
 
-// Compound unique multikey index — prevents overlapping bookings
-bookingSchema.index({ resourceId: 1, slots: 1 }, { unique: true });
+// Compound unique multikey index — prevents overlapping active bookings
+bookingSchema.index(
+  { resourceId: 1, slots: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { status: { $in: ['pending', 'confirmed'] } }
+  }
+);
 bookingSchema.index({ status: 1, resourceId: 1 });
 
 export { buildSlots, formatTime };

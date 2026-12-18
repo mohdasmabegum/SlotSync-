@@ -3,11 +3,13 @@ dotenv.config();
 
 import connectDB from './config/mongoose.js';
 import app from './app.js';
+import Booking from './models/Booking.js';
 import { releaseExpiredHolds } from './services/bookingService.js';
 import { HOLD_MS } from './config/constants.js';
 
 const startServer = async () => {
   await connectDB();
+  await Booking.syncIndexes();
 
   // Release any holds that expired while server was down
   const released = await releaseExpiredHolds();
