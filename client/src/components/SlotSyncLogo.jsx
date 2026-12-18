@@ -1,4 +1,10 @@
-export function SlotSyncIcon({ size = 32, className = '' }) {
+import { useId } from 'react';
+
+export function SlotSyncIcon({ size = 32, className = '', syncClassName = '' }) {
+  const uid = useId().replace(/:/g, '');
+  const bgId = `ss-bg-${uid}`;
+  const accentId = `ss-acc-${uid}`;
+
   return (
     <svg
       width={size}
@@ -10,19 +16,29 @@ export function SlotSyncIcon({ size = 32, className = '' }) {
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="slotsync-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#6366f1" />
-          <stop offset="100%" stopColor="#4338ca" />
+        <linearGradient id={bgId} x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0f172a" />
+          <stop offset="55%" stopColor="#1e3a8a" />
+          <stop offset="100%" stopColor="#2563eb" />
+        </linearGradient>
+        <linearGradient id={accentId} x1="18" y1="22" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#93c5fd" />
+          <stop offset="100%" stopColor="#38bdf8" />
         </linearGradient>
       </defs>
-      <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#slotsync-grad)" />
-      <rect x="14" y="16" width="36" height="34" rx="7" stroke="#ffffff" strokeWidth="3" fill="rgba(255,255,255,0.08)" />
-      <path d="M22 12v7M42 12v7" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" />
-      <path d="M15.5 25.5h33" stroke="#ffffff" strokeWidth="2.5" strokeOpacity="0.85" />
-      <rect x="20" y="31" width="10" height="4.5" rx="2" fill="#c7d2fe" />
-      <rect x="34" y="31" width="10" height="4.5" rx="2" fill="#ffffff" />
-      <rect x="20" y="39" width="14" height="4.5" rx="2" fill="#34d399" />
-      <path d="M40 43.5a5 5 0 0 0 4.5-5" stroke="#a5b4fc" strokeWidth="2.6" strokeLinecap="round" />
+      <rect x="4" y="4" width="56" height="56" rx="15" fill={`url(#${bgId})`} />
+      {/* Minimal calendar frame */}
+      <rect x="15" y="17" width="34" height="32" rx="7" stroke="#ffffff" strokeWidth="2.6" strokeOpacity="0.92" />
+      <path d="M23 13v6M41 13v6" stroke="#93c5fd" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M16 25.5h32" stroke="#ffffff" strokeWidth="2" strokeOpacity="0.35" />
+      {/* Time-slot bars */}
+      <rect x="21" y="30.5" width="11" height="4" rx="2" fill="#ffffff" fillOpacity="0.9" />
+      <rect x="21" y="38.5" width="15" height="4" rx="2" fill={`url(#${accentId})`} />
+      {/* Synchronization arc */}
+      <g className={syncClassName} style={{ transformOrigin: '39px 38px' }}>
+        <path d="M42.5 34.5a6.5 6.5 0 0 1-4.8 9.2" stroke="#38bdf8" strokeWidth="2.6" strokeLinecap="round" />
+        <path d="M40.5 32.5l2.5 1.8-2.1 2.2" stroke="#38bdf8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
     </svg>
   );
 }
@@ -32,30 +48,30 @@ export default function SlotSyncLogo({
   size = 'sm',
   theme = 'light',
 }) {
-  const iconSizes = { sm: 32, md: 40, lg: 54 };
-  const fontSizes = { sm: '1.15rem', md: '1.35rem', lg: '1.9rem' };
-  const iconSize = iconSizes[size] || 32;
+  const iconSizes = { sm: 30, md: 38, lg: 48 };
+  const fontSizes = { sm: '1.12rem', md: '1.35rem', lg: '1.65rem' };
+  const iconSize = iconSizes[size] || 30;
 
   if (variant === 'icon') {
     return <SlotSyncIcon size={iconSize} />;
   }
 
-  const textColor = theme === 'dark' ? '#ffffff' : 'var(--gray-900)';
-  const accentColor = theme === 'dark' ? '#a5b4fc' : 'var(--primary)';
+  const textColor = theme === 'dark' ? '#f8fafc' : '#0f172a';
+  const accentColor = theme === 'dark' ? '#60a5fa' : '#2563eb';
 
   return (
     <span
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: size === 'lg' ? 12 : 9,
+        gap: 9,
         lineHeight: 1,
       }}
     >
       <SlotSyncIcon size={iconSize} />
       <span
         style={{
-          fontSize: fontSizes[size] || '1.15rem',
+          fontSize: fontSizes[size] || '1.12rem',
           fontWeight: 800,
           letterSpacing: '-0.03em',
           color: textColor,

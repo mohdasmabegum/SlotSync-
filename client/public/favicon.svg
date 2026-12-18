@@ -1,19 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="ss-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#4338ca"/>
+    <linearGradient id="ss-navy-blue" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="ss-accent" x1="18" y1="22" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#ss-bg)"/>
-  <!-- Calendar top header bar -->
-  <rect x="14" y="16" width="36" height="34" rx="7" stroke="#ffffff" stroke-width="3" fill="rgba(255,255,255,0.08)"/>
-  <path d="M22 12v7M42 12v7" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-  <path d="M15.5 25.5h33" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.85"/>
-  <!-- Time-slot bars -->
-  <rect x="20" y="31" width="10" height="4.5" rx="2" fill="#c7d2fe"/>
-  <rect x="34" y="31" width="10" height="4.5" rx="2" fill="#ffffff"/>
-  <rect x="20" y="39" width="14" height="4.5" rx="2" fill="#34d399"/>
-  <!-- Sync arc accent -->
-  <path d="M40 43.5a5 5 0 0 0 4.5-5" stroke="#a5b4fc" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#ss-navy-blue)"/>
+  <!-- Minimal calendar frame -->
+  <rect x="15" y="17" width="34" height="32" rx="7" stroke="#ffffff" stroke-width="2.6" stroke-opacity="0.92"/>
+  <path d="M23 13v6M41 13v6" stroke="#93c5fd" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M16 25.5h32" stroke="#ffffff" stroke-width="2" stroke-opacity="0.35"/>
+  <!-- Time slot bars -->
+  <rect x="21" y="30.5" width="11" height="4" rx="2" fill="#ffffff" fill-opacity="0.9"/>
+  <rect x="21" y="38.5" width="15" height="4" rx="2" fill="url(#ss-accent)"/>
+  <!-- Sync arc -->
+  <path d="M42.5 34.5a6.5 6.5 0 0 1-4.8 9.2" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M40.5 32.5l2.5 1.8-2.1 2.2" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
