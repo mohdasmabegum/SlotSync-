@@ -295,6 +295,8 @@ export default function ResourceDetailPage() {
   const handleConfirmCard = async (bookingId) => {
     try {
       await confirm(bookingId);
+      setSelectedSlotObjects([]);
+      setCalRefreshKey(k => k + 1);
       showToast('Booking confirmed!', 'success');
     } catch (e) {
       showToast(e.response?.data?.error || e.message, 'error');
@@ -304,6 +306,8 @@ export default function ResourceDetailPage() {
   const handleCancelCard = async (bookingId) => {
     try {
       await cancel(bookingId);
+      setSelectedSlotObjects([]);
+      setCalRefreshKey(k => k + 1);
       showToast('Booking cancelled.', 'info');
     } catch (e) {
       showToast(e.response?.data?.error || e.message, 'error');

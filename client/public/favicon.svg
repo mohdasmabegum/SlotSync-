@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ss-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#ss-bg)"/>
+  <!-- Calendar top header bar -->
+  <rect x="14" y="16" width="36" height="34" rx="7" stroke="#ffffff" stroke-width="3" fill="rgba(255,255,255,0.08)"/>
+  <path d="M22 12v7M42 12v7" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M15.5 25.5h33" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.85"/>
+  <!-- Time-slot bars -->
+  <rect x="20" y="31" width="10" height="4.5" rx="2" fill="#c7d2fe"/>
+  <rect x="34" y="31" width="10" height="4.5" rx="2" fill="#ffffff"/>
+  <rect x="20" y="39" width="14" height="4.5" rx="2" fill="#34d399"/>
+  <!-- Sync arc accent -->
+  <path d="M40 43.5a5 5 0 0 0 4.5-5" stroke="#a5b4fc" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

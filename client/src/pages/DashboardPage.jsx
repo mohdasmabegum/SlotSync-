@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getResources, getBookings, TZ_OFFSET } from '../services/api.js';
 import { TYPE_ICONS, RESOURCE_TYPE_LABELS } from '../constants.js';
 import PageLayout from '../components/PageLayout.jsx';
+import { SlotSyncIcon } from '../components/SlotSyncLogo.jsx';
 import styles from '../styles/DashboardPage.module.css';
 
 function StatCard({ label, value, icon, color, onClick }) {
@@ -33,11 +34,18 @@ export default function DashboardPage() {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  const loadDashboard = useCallback(() => {
     Promise.all([getResources(), getBookings({ tzOffset: TZ_OFFSET })])
       .then(([r, b]) => { setResources(r); setBookings(b); })
+      .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    loadDashboard();
+    window.addEventListener('focus', loadDashboard);
+    return () => window.removeEventListener('focus', loadDashboard);
+  }, [loadDashboard]);
 
   const now = new Date();
   // Use local date parts to avoid UTC-vs-local mismatch
@@ -74,8 +82,13 @@ export default function DashboardPage() {
 
   return (
     <PageLayout
-      title="Dashboard"
-      subtitle={`${new Date().toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`}
+      title={
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+          <SlotSyncIcon size={30} />
+          <span>Dashboard</span>
+        </span>
+      }
+      subtitle={`Smart Scheduling · ${new Date().toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`}
       actions={
         <>
           <button className="btn-secondary" onClick={() => navigate('/schedule')}>📅 Schedule</button>

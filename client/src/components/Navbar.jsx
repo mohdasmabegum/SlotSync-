@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import SlotSyncLogo from './SlotSyncLogo.jsx';
 import styles from '../styles/Navbar.module.css';
 
 export default function Navbar() {
@@ -15,9 +16,8 @@ export default function Navbar() {
   return (
     <header className={styles.header}>
       <nav className={styles.nav}>
-        <NavLink to="/" className={styles.brand}>
-          <span className={styles.brandIcon}>⚡</span>
-          <span>SlotSync</span>
+        <NavLink to="/" className={styles.brand} aria-label="SlotSync Home">
+          <SlotSyncLogo variant="horizontal" size="sm" theme="light" />
         </NavLink>
 
         <div className={`${styles.links} ${menuOpen ? styles.open : ''}`}>
